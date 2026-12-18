@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vedant — UI/UX Designer</title>
+  <meta name="description" content="Vedant is a UI/UX designer crafting clear, thoughtful digital products. See selected work, process and get in touch." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F5F2EB',
+            ink: '#121212',
+            accent: '#FF5A2C',
+            soft: '#E9E4D8',
+            mute: '#6B675F'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { background: #F5F2EB; color: #121212; -webkit-font-smoothing: antialiased; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    .marquee { animation: marquee 28s linear infinite; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .card-mock { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+    .work-card:hover .card-mock { transform: translateY(-6px) rotate(-1deg); }
+    .underline-grow { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s; }
+    .underline-grow:hover { background-size: 100% 1px; }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="font-sans">
+
+  <!-- NAV -->
+  <header class="fixed top-0 inset-x-0 z-50">
+    <div class="mx-auto max-w-6xl px-5 pt-4">
+      <nav class="flex items-center justify-between rounded-full border border-ink/10 bg-paper/80 backdrop-blur px-5 py-3">
+        <a href="#top" class="font-serif text-2xl leading-none">Vedant<span class="text-accent">.</span></a>
+        <ul class="hidden md:flex items-center gap-8 text-sm text-mute">
+          <li><a href="#work" class="underline-grow hover:text-ink">Work</a></li>
+          <li><a href="#about" class="underline-grow hover:text-ink">About</a></li>
+          <li><a href="#process" class="underline-grow hover:text-ink">Process</a></li>
+          <li><a href="#contact" class="underline-grow hover:text-ink">Contact</a></li>
+        </ul>
+        <a href="#contact" class="hidden md:inline-flex rounded-full bg-ink text-paper text-sm px-4 py-2 hover:bg-accent transition">Let's talk</a>
+        <button id="menuBtn" class="md:hidden p-1" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </nav>
+      <div id="mobileMenu" class="hidden md:hidden mt-2 rounded-3xl border border-ink/10 bg-paper p-5">
+        <ul class="flex flex-col gap-4 text-lg font-serif">
+          <li><a href="#work" class="mobile-link">Work</a></li>
+          <li><a href="#about" class="mobile-link">About</a></li>
+          <li><a href="#process" class="mobile-link">Process</a></li>
+          <li><a href="#contact" class="mobile-link">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="relative pt-36 md:pt-48 pb-16 md:pb-24 overflow-hidden">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="inline-flex items-center gap-2 rounded-full border border-ink/15 px-3 py-1.5 text-xs text-mute reveal">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 animate-ping"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          </span>
+          Available for new projects
+        </div>
+
+        <h1 class="mt-6 font-serif text-[3.2rem] leading-[0.98] sm:text-7xl md:text-8xl lg:text-[7.5rem] tracking-tight reveal">
+          Designing products<br class="hidden sm:block" />
+          people <em class="text-accent">actually</em> enjoy using.
+        </h1>
+
+        <div class="mt-10 grid md:grid-cols-12 gap-8 items-end reveal">
+          <p class="md:col-span-6 text-lg text-mute leading-relaxed">
+            Hi, I'm <span class="text-ink font-medium">Vedant</span> — a UI/UX designer who turns messy problems into clear, usable interfaces. Research, flows, wireframes, polished UI and developer-ready handoff.
+          </p>
+          <div class="md:col-span-6 md:justify-self-end flex flex-wrap gap-3">
+            <a href="#work" class="inline-flex items-center gap-2 rounded-full bg-ink text-paper px-6 py-3.5 text-sm font-medium hover:bg-accent transition">
+              View selected work
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a href="#contact" class="inline-flex items-center rounded-full border border-ink/20 px-6 py-3.5 text-sm font-medium hover:bg-ink hover:text-paper transition">Get in touch</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- decorative shapes -->
+      <div class="pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-accent/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-soft blur-3xl"></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section aria-label="Tools and skills" class="border-y border-ink/10 bg-ink text-paper py-5 overflow-hidden">
+      <div class="marquee flex w-max gap-10 whitespace-nowrap font-serif text-2xl md:text-3xl">
+        <div class="flex gap-10 items-center">
+          <span>User Research</span><span class="text-accent">✦</span>
+          <span>Wireframing</span><span class="text-accent">✦</span>
+          <span>Prototyping</span><span class="text-accent">✦</span>
+          <span>Design Systems</span><span class="text-accent">✦</span>
+          <span>Usability Testing</span><span class="text-accent">✦</span>
+          <span>Interaction Design</span><span class="text-accent">✦</span>
+          <span>Figma</span><span class="text-accent">✦</span>
+        </div>
+        <div class="flex gap-10 items-center" aria-hidden="true">
+          <span>User Research</span><span class="text-accent">✦</span>
+          <span>Wireframing</span><span class="text-accent">✦</span>
+          <span>Prototyping</span><span class="text-accent">✦</span>
+          <span>Design Systems</span><span class="text-accent">✦</span>
+          <span>Usability Testing</span><span class="text-accent">✦</span>
+          <span>Interaction Design</span><span class="text-accent">✦</span>
+          <span>Figma</span><span class="text-accent">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="mx-auto max-w-6xl px-5 py-16 md:py-20">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6">
+        <div class="reveal"><p class="font-serif text-5xl md:text-6xl">4<span class="text-accent">+</span></p><p class="mt-1 text-sm text-mute">Years designing</p></div>
+        <div class="reveal"><p class="font-serif text-5xl md:text-6xl">20<span class="text-accent">+</span></p><p class="mt-1 text-sm text-mute">Projects shipped</p></div>
+        <div class="reveal"><p class="font-serif text-5xl md:text-6xl">10<span class="text-accent">+</span></p><p class="mt-1 text-sm text-mute">Happy clients</p></div>
+        <div class="reveal"><p class="font-serif text-5xl md:text-6xl">3</p><p class="mt-1 text-sm text-mute">Industries explored</p></div>
+      </div>
+      <!-- Edit the numbers above to match Vedant's real stats -->
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="mx-auto max-w-6xl px-5 py-16 md:py-24">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 reveal">
+        <div>
+          <p class="text-sm uppercase tracking-[0.2em] text-accent">Selected work</p>
+          <h2 class="mt-3 font-serif text-5xl md:text-6xl leading-none">Case studies</h2>
+        </div>
+        <p class="max-w-sm text-mute">A few projects where research and design decisions moved real numbers. Replace these cards with Vedant's own case studies.</p>
+      </div>
+
+      <div class="mt-12 grid md:grid-cols-2 gap-6">
+
+        <!-- Card 1 -->
+        <a href="#" class="work-card group block rounded-[2rem] bg-[#DDE7D3] p-6 md:p-8 reveal">
+          <div class="relative h-64 md:h-72 overflow-hidden rounded-2xl bg-[#CFDDC2]">
+            <div class="card-mock absolute left-1/2 top-8 w-52 -translate-x-1/2 rounded-3xl bg-white p-4 shadow-xl">
+              <div class="h-3 w-16 rounded-full bg-ink/80"></div>
+              <div class="mt-3 h-20 rounded-2xl bg-emerald-400/30"></div>
+              <div class="mt-3 flex gap-2"><div class="h-12 flex-1 rounded-xl bg-soft"></div><div class="h-12 flex-1 rounded-xl bg-soft"></div></div>
+              <div class="mt-3 h-8 rounded-full bg-ink"></div>
+            </div>
+          </div>
+          <div class="mt-6 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-ink/60">Mobile App · Fintech</p>
+              <h3 class="mt-1 font-serif text-3xl">Simplifying everyday money</h3>
+              <p class="mt-2 text-ink/70">Redesigned onboarding and dashboard to make budgeting feel effortless.</p>
+            </div>
+            <span class="mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-paper transition group-hover:bg-accent">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="#" class="work-card group block rounded-[2rem] bg-[#F2D9CC] p-6 md:p-8 reveal md:mt-16">
+          <div class="relative h-64 md:h-72 overflow-hidden rounded-2xl bg-[#EBC9B8]">
+            <div class="card-mock absolute left-6 right-6 top-8 rounded-2xl bg-white p-4 shadow-xl">
+              <div class="flex items-center gap-2"><div class="h-3 w-3 rounded-full bg-accent"></div><div class="h-3 w-24 rounded-full bg-ink/80"></div></div>
+              <div class="mt-4 grid grid-cols-3 gap-2">
+                <div class="h-16 rounded-xl bg-soft"></div><div class="h-16 rounded-xl bg-accent/30"></div><div class="h-16 rounded-xl bg-soft"></div>
+              </div>
+              <div class="mt-3 space-y-2"><div class="h-2.5 rounded-full bg-ink/15"></div><div class="h-2.5 w-4/5 rounded-full bg-ink/15"></div><div class="h-2.5 w-3/5 rounded-full bg-ink/15"></div></div>
+            </div>
+          </div>
+          <div class="mt-6 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-ink/60">Web App · SaaS</p>
+              <h3 class="mt-1 font-serif text-3xl">A dashboard teams love</h3>
+              <p class="mt-2 text-ink/70">Turned a dense analytics tool into a clear, scannable workspace.</p>
+            </div>
+            <span class="mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-paper transition group-hover:bg-accent">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="#" class="work-card group block rounded-[2rem] bg-[#D6DDF0] p-6 md:p-8 reveal">
+          <div class="relative h-64 md:h-72 overflow-hidden rounded-2xl bg-[#C6CFE8]">
+            <div class="card-mock absolute left-8 top-10 w-44 rounded-2xl bg-white p-3 shadow-xl">
+              <div class="h-24 rounded-xl bg-indigo-300/50"></div>
+              <div class="mt-2 h-2.5 w-3/4 rounded-full bg-ink/70"></div>
+              <div class="mt-1.5 h-2 w-1/2 rounded-full bg-ink/20"></div>
+            </div>
+            <div class="card-mock absolute right-8 top-20 w-40 rounded-2xl bg-white p-3 shadow-xl">
+              <div class="h-20 rounded-xl bg-amber-300/50"></div>
+              <div class="mt-2 h-2.5 w-2/3 rounded-full bg-ink/70"></div>
+              <div class="mt-1.5 h-2 w-1/2 rounded-full bg-ink/20"></div>
+            </div>
+          </div>
+          <div class="mt-6 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-ink/60">E-commerce · Web</p>
+              <h3 class="mt-1 font-serif text-3xl">Checkout without friction</h3>
+              <p class="mt-2 text-ink/70">Streamlined the buying journey to reduce drop-off at every step.</p>
+            </div>
+            <span class="mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-paper transition group-hover:bg-accent">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="#" class="work-card group block rounded-[2rem] bg-[#EDE3B8] p-6 md:p-8 reveal md:mt-16">
+          <div class="relative h-64 md:h-72 overflow-hidden rounded-2xl bg-[#E4D79F]">
+            <div class="card-mock absolute left-1/2 top-8 w-56 -translate-x-1/2 rounded-3xl bg-ink p-4 shadow-xl">
+              <div class="flex justify-between"><div class="h-3 w-12 rounded-full bg-paper/80"></div><div class="h-3 w-3 rounded-full bg-accent"></div></div>
+              <div class="mt-4 h-16 rounded-2xl bg-paper/10"></div>
+              <div class="mt-3 grid grid-cols-2 gap-2"><div class="h-14 rounded-xl bg-paper/10"></div><div class="h-14 rounded-xl bg-accent/70"></div></div>
+            </div>
+          </div>
+          <div class="mt-6 flex items-start justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-ink/60">Design System</p>
+              <h3 class="mt-1 font-serif text-3xl">One system, many products</h3>
+              <p class="mt-2 text-ink/70">Built a scalable component library so teams ship faster and stay consistent.</p>
+            </div>
+            <span class="mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-paper transition group-hover:bg-accent">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="bg-soft/60 py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-5 grid md:grid-cols-12 gap-12 items-start">
+        <div class="md:col-span-5 reveal">
+          <div class="relative aspect-[4/5] max-w-sm overflow-hidden rounded-[2rem] bg-ink">
+            <!-- Replace this block with <img src="vedant.jpg" class="h-full w-full object-cover" alt="Portrait of Vedant"> -->
+            <div class="absolute inset-0 grid place-items-center">
+              <span class="font-serif text-[9rem] leading-none text-paper/90">V</span>
+            </div>
+            <div class="absolute bottom-4 left-4 rounded-full bg-paper px-4 py-1.5 text-xs font-medium">Hello 👋</div>
+            <div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-accent"></div>
+          </div>
+        </div>
+        <div class="md:col-span-7 reveal">
+          <p class="text-sm uppercase tracking-[0.2em] text-accent">About</p>
+          <h2 class="mt-3 font-serif text-4xl md:text-6xl leading-[1.02]">Good design is quiet. It just works.</h2>
+          <div class="mt-6 space-y-4 text-lg text-mute leading-relaxed">
+            <p>I'm Vedant, a UI/UX designer who cares about the small details that make a product feel obvious. I start with people — their goals, habits and frustrations — and work towards interfaces that feel natural from the first tap.</p>
+            <p>I enjoy the full journey: discovering the real problem, shaping the flow, crafting a clean visual language and sitting with developers to make sure it ships the way it was designed.</p>
+          </div>
+
+          <div class="mt-10 grid sm:grid-cols-2 gap-6">
+            <div>
+              <h3 class="font-serif text-2xl">Skills</h3>
+              <ul class="mt-3 flex flex-wrap gap-2 text-sm">
+                <li class="rounded-full border border-ink/20 px-3 py-1.5">UX Research</li>
+                <li class="rounded-full border border-ink/20 px-3 py-1.5">Information Architecture</li>
+                <li class="rounded-full border border-ink/20 px-3 py-1.5">Wireframing</li>
+                <li class="rounded-full border border-ink/20 px-3 py-1.5">UI Design</li>
+                <li class="rounded-full border border-ink/20 px-3 py-1.5">Prototyping</li>
+                <li class="rounded-full border border-ink/20 px-3 py-1.5">Design Systems</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-serif text-2xl">Tools</h3>
+              <ul class="mt-3 flex flex-wrap gap-2 text-sm">
+                <li class="rounded-full bg-ink text-paper px-3 py-1.5">Figma</li>
+                <li class="rounded-full bg-ink text-paper px-3 py-1.5">FigJam</li>
+                <li class="rounded-full bg-ink text-paper px-3 py-1.5">Notion</li>
+                <li class="rounded-full bg-ink text-paper px-3 py-1.5">Maze</li>
+                <li class="rounded-full bg-ink text-paper px-3 py-1.5">Adobe Suite</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+      <div class="max-w-2xl reveal">
+        <p class="text-sm uppercase tracking-[0.2em] text-accent">How I work</p>
+        <h2 class="mt-3 font-serif text-5xl md:text-6xl leading-none">A simple, honest process</h2>
+      </div>
+
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <article class="rounded-3xl border border-ink/10 p-6 reveal hover:bg-white transition">
+          <p class="font-serif text-5xl text-accent">01</p>
+          <h3 class="mt-4 font-serif text-2xl">Understand</h3>
+          <p class="mt-2 text-mute">Interviews, audits and goal-setting to find the real problem worth solving.</p>
+        </article>
+        <article class="rounded-3xl border border-ink/10 p-6 reveal hover:bg-white transition">
+          <p class="font-serif text-5xl text-accent">02</p>
+          <h3 class="mt-4 font-serif text-2xl">Define</h3>
+          <p class="mt-2 text-mute">Personas, journeys and information architecture that give the work direction.</p>
+        </article>
+        <article class="rounded-3xl border border-ink/10 p-6 reveal hover:bg-white transition">
+          <p class="font-serif text-5xl text-accent">03</p>
+          <h3 class="mt-4 font-serif text-2xl">Design</h3>
+          <p class="mt-2 text-mute">Low-fi to high-fi screens and interactive prototypes, tested early and often.</p>
+        </article>
+        <article class="rounded-3xl border border-ink/10 p-6 reveal hover:bg-white transition">
+          <p class="font-serif text-5xl text-accent">04</p>
+          <h3 class="mt-4 font-serif text-2xl">Deliver</h3>
+          <p class="mt-2 text-mute">Clean handoff, specs and support through launch and the iterations after.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="bg-ink text-paper py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="reveal">
+          <p class="text-sm uppercase tracking-[0.2em] text-accent">Services</p>
+          <h2 class="mt-3 font-serif text-5xl md:text-6xl leading-none">What I can do for you</h2>
+        </div>
+        <ul class="mt-12 divide-y divide-paper/15 border-y border-paper/15">
+          <li class="reveal grid md:grid-cols-12 gap-3 py-7 items-baseline group">
+            <span class="md:col-span-1 text-paper/40 text-sm">01</span>
+            <h3 class="md:col-span-5 font-serif text-3xl md:text-4xl group-hover:text-accent transition">UI/UX Design</h3>
+            <p class="md:col-span-6 text-paper/60">Web and mobile interfaces designed around real user needs and business goals.</p>
+          </li>
+          <li class="reveal grid md:grid-cols-12 gap-3 py-7 items-baseline group">
+            <span class="md:col-span-1 text-paper/40 text-sm">02</span>
+            <h3 class="md:col-span-5 font-serif text-3xl md:text-4xl group-hover:text-accent transition">UX Audit &amp; Research</h3>
+            <p class="md:col-span-6 text-paper/60">Find friction in your current product and get a prioritised plan to fix it.</p>
+          </li>
+          <li class="reveal grid md:grid-cols-12 gap-3 py-7 items-baseline group">
+            <span class="md:col-span-1 text-paper/40 text-sm">03</span>
+            <h3 class="md:col-span-5 font-serif text-3xl md:text-4xl group-hover:text-accent transition">Design Systems</h3>
+            <p class="md:col-span-6 text-paper/60">Reusable components and guidelines that keep products consistent as they grow.</p>
+          </li>
+          <li class="reveal grid md:grid-cols-12 gap-3 py-7 items-baseline group">
+            <span class="md:col-span-1 text-paper/40 text-sm">04</span>
+            <h3 class="md:col-span-5 font-serif text-3xl md:text-4xl group-hover:text-accent transition">Prototyping</h3>
+            <p class="md:col-span-6 text-paper/60">Clickable prototypes to validate ideas with users before a line of code is written.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+      <div class="rounded-[2.5rem] bg-accent text-ink p-8 md:p-16 reveal relative overflow-hidden">
+        <div class="pointer-events-none absolute -right-16 -bottom-16 h-64 w-64 rounded-full bg-paper/25"></div>
+        <p class="text-sm uppercase tracking-[0.2em]">Let's work together</p>
+        <h2 class="mt-4 font-serif text-5xl md:text-7xl leading-[0.98] max-w-3xl">Have an idea? Let's make it clear, simple and beautiful.</h2>
+
+        <div class="mt-10 flex flex-col sm:flex-row gap-4 sm:items-center">
+          <a href="mailto:hello@example.com" class="inline-flex items-center justify-center gap-2 rounded-full bg-ink text-paper px-7 py-4 font-medium hover:bg-paper hover:text-ink transition">
+            hello@example.com
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <div class="flex gap-3 text-sm font-medium">
+            <a href="#" class="rounded-full border border-ink/30 px-5 py-3 hover:bg-ink hover:text-paper transition">LinkedIn</a>
+            <a href="#" class="rounded-full border border-ink/30 px-5 py-3 hover:bg-ink hover:text-paper transition">Dribbble</a>
+            <a href="#" class="rounded-full border border-ink/30 px-5 py-3 hover:bg-ink hover:text-paper transition">Behance</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-ink/10">
+    <div class="mx-auto max-w-6xl px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-mute">
+      <p>© <span id="year">2026</span> Vedant. Designed with care.</p>
+      <a href="#top" class="underline-grow hover:text-ink">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    document.querySelectorAll('.mobile-link').forEach(l =>
+      l.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); })
+    );
+
+    // Scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
